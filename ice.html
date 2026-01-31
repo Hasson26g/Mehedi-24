@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Ice Cream Shop</title>
+
+  <!-- Remix Icon CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =================== */
+    /* Global Styles */
+    /* =================== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background-color: #fff; line-height: 1.6; }
+    a { text-decoration: none; }
+
+    /* =================== */
+    /* Navbar */
+    /* =================== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: #111;
+      color: #fff;
+      position: relative;
+      z-index: 1000;
+    }
+    .logo span { color: orange; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links ul { list-style: none; display: flex; gap: 25px; }
+    .nav-links ul li a { color: #fff; font-size: 16px; }
+    .nav-links ul li a.active,
+    .nav-links ul li a:hover { color: orange; }
+    .btn { display: flex; margin-left: 20px; }
+    .btn button { background: transparent; border: none; color: #fff; font-size: 20px; margin-left: 5px; cursor: pointer; }
+    .menu-toggle { display: none; font-size: 26px; cursor: pointer; }
+
+    /* =================== */
+    /* Hero Section */
+    /* =================== */
+    .parent-hero{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      min-height:90vh;
+      padding:60px 80px;
+      gap:40px;
+    }
+    .hed{ flex:1; }
+    .hed h1{ font-size:68px; line-height:1.05; }
+    .hed h1 span{ color:orange; }
+    .hed p{ margin-top:20px; font-size:16px; line-height:1.7; max-width:500px; }
+    .hed button{ margin-top:25px; display:flex; align-items:center; font-weight:500; font-size:17px; padding:0.8em 1.3em 0.8em 0.9em; color:black; background: linear-gradient(to right, #e47d1d, #f19429, #f7bc1a); border:none; border-radius:16px; cursor:pointer; transition: all 0.3s ease;}
+    .hed button svg{ margin-right:3px; transform:rotate(30deg); transition: transform 0.5s cubic-bezier(0.76,0,0.24,1); }
+    .hed button span{ transition: transform 0.5s cubic-bezier(0.76,0,0.24,1); }
+    .hed button:hover svg{ transform: translateX(5px) rotate(90deg); }
+    .hed button:hover span{ transform: translateX(7px); }
+    .icon{ margin-top:25px; display:flex; gap:18px; }
+    .icon a{ font-size:22px; color:#111; transition:.3s; }
+    .icon a:hover{ color:orange; transform:translateY(-3px); }
+
+    .img{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+    .img img{
+      width:420px;
+      max-width:100%;
+      animation: float 4s ease-in-out infinite;
+      border-radius:12px;
+      position:relative;
+      z-index:2;
+    }
+    /* Orange Rectangle Below Image */
+    .img .overlay-rect{
+      position: absolute;
+    bottom: 1px;
+    left: 41%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 288px;
+    background-color: orange;
+    border-radius: 100px;
+    opacity: 0.8;
+    z-index: 1;
+    }
+
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+    /* =================== */
+    /* Cok Section */
+    /* =================== */
+    .cok{
+      text-align: center;
+      padding: 50px 80px;
+    }
+    .cok h1{
+      font-size: 36px;
+      color: #111;
+      margin-bottom: 15px;
+    }
+    .cok p{
+      font-size: 16px;
+      color: #333;
+      line-height: 1.7;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* =================== */
+    /* Products Section */
+    /* =================== */
+    .parent-products{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:20px;
+      padding:50px 80px;
+      align-items: start;
+    }
+    .all img{ width:100%; height:300px; border-radius:10px; }
+    .all1 h1{ font-size:40px; margin-bottom:10px; color:#111; }
+    .all1 p{ font-size:17px; margin-bottom:10px; color:#333; }
+    .all1 h2{ font-size:20px; color:orange; margin-bottom:10px; }
+    .all1 button{ padding:10px 20px; border:none; border-radius:12px; background:orange; color:#fff; cursor:pointer; font-size:16px; transition:0.3s; }
+    .all1 button:hover{ background:#e47d1d; }
+
+    /* =================== */
+    /* Responsive */
+    /* =================== */
+    @media(max-width:1024px){
+      .parent-hero{ flex-direction:column; text-align:center; padding:50px 40px; }
+      .hed p{ margin-left:auto; margin-right:auto; }
+      .hed button{ margin:20px auto 0 auto; }
+      .icon{ justify-content:center; }
+      .img img{ width:340px; }
+      .parent-products{ grid-template-columns: 1fr; padding:50px 40px; }
+      .cok{ padding:40px 40px; }
+      .cok h1{ font-size:32px; }
+      .cok p{ font-size:15px; }
+      .img .overlay-rect{ width:250px; height:120px; bottom:-25px; }
+    }
+    @media(max-width:768px){
+      .menu-toggle{ display:block; }
+      .nav-links{ position:absolute; top:70px; left:0; width:100%; flex-direction:column; align-items:center; background:#111; display:none; padding:20px 0; }
+      .nav-links.active{ display:flex; }
+      .nav-links ul{ flex-direction:column; gap:15px; }
+      .btn{ margin:10px 0 0 0; }
+      .cok{ padding:30px 20px; }
+      .cok h1{ font-size:28px; }
+      .cok p{ font-size:14px; }
+      .img .overlay-rect{ width:220px; height:100px; bottom:-20px; }
+    }
+    @media(max-width:600px){
+      .parent-hero{ padding:30px 20px; }
+      .hed h1{ font-size:36px; }
+      .hed p{ font-size:13px; }
+        .img img{ width:300px; margin-top: -170px;}
+      .icon a{ font-size:18px; }
+      .parent-products{ padding:30px 20px; gap:30px; }
+      .cok h1{ font-size:24px; }
+      .cok p{ font-size:13px; }
+         .img .overlay-rect{ width:230px; height:212px; bottom:67px; }
+    }
+    @media(max-width:480px){
+      .hed h1{ font-size:30px; }
+      .hed p{ font-size:12px; }
+      .img img{ width:358px; margin-top: -170px;}
+      .cok h1{ font-size:22px; }
+      .cok p{ font-size:12px; }
+      .img .overlay-rect{ width:268px; height:248px; bottom:87px; }
+    }
+    @media(max-width:400px){
+      .hed h1{ font-size:22px; }
+      .img .overlay-rect{ width:130px; height:70px; bottom:-10px; }
+      .all1 h1{font-size: 25px;}
+         .img .overlay-rect{ width:230px; height:212px; bottom:67px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <h1>Icc<span>World</span></h1>
+    </div>
+
+    <div class="menu-toggle" id="menu-toggle">
+      <i class="ri-menu-line"></i>
+    </div>
+
+    <div class="nav-links" id="nav-links">
+      <ul>
+        <li><a href="#Home" class="active">Home</a></li>
+        <li><a href="#Menu">Menu</a></li>
+        <li><a href="#Categories">Categories</a></li>
+        <li><a href="#Contact">Contact</a></li>
+      </ul>
+      <div class="btn">
+        <button><i class="ri-shopping-cart-line"></i></button>
+        <button><i class="ri-notification-3-fill"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="parent-hero">
+    <div class="hed">
+      <h1>WELCOME TO<br>OUR <span>ICE CREAM</span><br>WORLD</h1>
+      <p>Indulge in a delightful journey of flavors! Discover creamy, delicious ice creams crafted to bring joy to every scoop. Welcome to your sweet escape!</p>
+      <button>
+        <svg height="24" width="24" viewBox="0 0 24 24">
+          <path d="M0 0h24v24H0z" fill="none"></path>
+          <path d="M5 13c0-5.088 2.903-9.436 7-11.182C16.097 3.564 19 7.912 19 13c0 .823-.076 1.626-.22 2.403l1.94 1.832a.5.5 0 0 1 .095.603l-2.495 4.575a.5.5 0 0 1-.793.114l-2.234-2.234a1 1 0 0 0-.707-.293H9.414a1 1 0 0 0-.707.293l-2.234 2.234a.5.5 0 0 1-.793-.114l-2.495-4.575a.5.5 0 0 1 .095-.603l1.94-1.832C5.077 14.626 5 13.823 5 13zm1.476 6.696l.817-.817A3 3 0 0 1 9.414 18h5.172a3 3 0 0 1 2.121.879l.817.817.982-1.8-1.1-1.04a2 2 0 0 1-.593-1.82c.124-.664.187-1.345.187-2.036 0-3.87-1.995-7.3-5-8.96C8.995 5.7 7 9.13 7 13c0 .691.063 1.372.187 2.037a2 2 0 0 1-.593 1.82l-1.1 1.039.982 1.8zM12 13a2 2 0 1 1 0-4 2 2 0 0 1 0 4z" fill="currentColor"></path>
+        </svg>
+        <span>Buy Now</span>
+      </button>
+      <div class="icon">
+        <a href="#"><i class="ri-facebook-line"></i></a>
+        <a href="#"><i class="ri-twitter-fill"></i></a>
+        <a href="#"><i class="ri-twitter-x-fill"></i></a>
+        <a href="#"><i class="ri-phone-line"></i></a>
+      </div>
+    </div>
+    <div class="img">
+      <!-- Orange Rectangle Below Image -->
+      <div class="overlay-rect"></div>
+      <img src="header.png" alt="">
+    </div>
+  </div>
+
+  <!-- Cok Section -->
+  <div class="cok">
+    <h1>Most Selling Ice-Cream</h1>
+    <p>Discover our crowd favorites! These ice creams are loved by everyone and have become the top picks for their irresistible flavors and creamy textures</p>
+  </div>
+
+  <!-- Products Section -->
+  <div class="parent-products">
+    <div class="all"><img src="discover-1.jpg" alt=""></div>
+    <div class="all1">
+      <h1>Double Chocolate Crunch</h1>
+      <p>Dive into a chocolate lover's paradise with our Double Chocolate Crunch. This rich and creamy ice cream is made with premium cocoa and blended with crunchy chocolate chunks to deliver a perfect balance of smoothness and texture.</p>
+      <h2>$6.99 $9.99</h2>
+      <button>Buy now</button>
+    </div>
+
+    <div class="all"><img src="discover-2.jpg" alt=""></div>
+    <div class="all1">
+      <h1>Double Chocolate Crunch</h1>
+      <p>Dive into a chocolate lover's paradise with our Double Chocolate Crunch. This rich and creamy ice cream is made with premium cocoa and blended with crunchy chocolate chunks to deliver a perfect balance of smoothness and texture.</p>
+      <h2>$6.99 $9.99</h2>
+      <button>Buy now</button>
+    </div>
+
+    <div class="all"><img src="discover-3.jpg" alt=""></div>
+    <div class="all1">
+      <h1>Double Chocolate Crunch</h1>
+      <p>Dive into a chocolate lover's paradise with our Double Chocolate Crunch. This rich and creamy ice cream is made with premium cocoa and blended with crunchy chocolate chunks to deliver a perfect balance of smoothness and texture.</p>
+      <h2>$6.99 $9.99</h2>
+      <button>Buy now</button>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    menuToggle.addEventListener("click", () => { navLinks.classList.toggle("active"); });
+  </script>
+</body>
+</html>
